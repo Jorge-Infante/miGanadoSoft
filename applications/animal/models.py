@@ -31,9 +31,14 @@ class Animal(models.Model):
     species = models.ForeignKey(Species, on_delete=models.CASCADE, null=False)
     breed = models.ForeignKey(Breed, on_delete=models.CASCADE, null=False)
     status = models.ForeignKey(Status, on_delete=models.CASCADE, null=False)
-    treatment = models.ManyToManyField(Treatment, blank=True)
+    treatment = models.ManyToManyField(Treatment, through='AnimalTreatment')
     file = models.FileField(upload_to='uploads/',null=True, blank=True)
     image = models.ImageField(upload_to='images/', null=True, blank=True)
     def __str__(self) -> str:
         return str(self.id)+ ' ' + self.name
+
+class AnimalTreatment(models.Model):
+    animal = models.ForeignKey(Animal, on_delete=models.CASCADE)
+    treatment = models.ForeignKey(Treatment, on_delete=models.CASCADE)
+    description = models.CharField(max_length=50)
 

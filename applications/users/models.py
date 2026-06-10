@@ -15,7 +15,7 @@ class Company(models.Model):
         return self.name
 
 class User(AbstractUser):
-    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='users')
+    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='users', null=True, blank=True)
 
     groups = models.ManyToManyField(
         Group,
